@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio - Ramdan Suwandi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* CSS umum dan tipografi */
+      body {
+        background-color: #0d1117;
+        color: #e2e8f0;
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Latar belakang kanvas utama - HARUS HITAM */
+      #main-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        background: #000000;
+      }
+
+      /* Efek neon untuk teks (tetap) */
+      .neon-text {
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+          0 0 40px #40e0d0;
+        color: #40e0d0;
+      }
+
+      /* Gaya kartu dan tombol (tetap) */
+      .cyber-card {
+        background: #161b22;
+        box-shadow: 0 0 15px rgba(255, 0, 255, 0.2);
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        position: relative;
+      }
+
+      .cyber-card:hover {
+        transform: translateY(-10px) scale(1.05) perspective(1000px)
+          rotateY(5deg) rotateX(2deg);
+        box-shadow: 5px 5px 25px rgba(255, 0, 255, 0.4),
+          0 0 20px rgba(64, 224, 208, 0.6);
+      }
+
+      .btn-project {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        background-color: transparent;
+        border: 2px solid #a855f7;
+        color: #a855f7;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+      }
+
+      .btn-project:hover {
+        background-color: #a855f7;
+        color: #1a202c;
+        box-shadow: 0 0 20px #a855f7;
+      }
+
+      .btn-about {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        background-color: #40e0d0;
+        color: #1a202c;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 0 10px rgba(64, 224, 208, 0.5);
+      }
+
+      .btn-about:hover {
+        background-color: #5fffe0;
+        box-shadow: 0 0 20px #40e0d0;
+      }
+
+      /* Gaya bingkai gambar profil */
+      .profile-frame {
+        position: relative;
+        width: 30rem;
+        height: 30rem;
+        overflow: hidden;
+        border: 2px solid #40e0d0;
+        box-shadow: 0 0 20px #40e0d0, 0 0 30px #a855f7;
+        background-color: transparent;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .profile-frame:hover {
+        transform: scale(1.08) rotateY(5deg);
+        box-shadow: 0 0 30px #40e0d0, 0 0 50px #a855f7;
+        border-color: #a855f7;
+      }
+
+      .profile-frame img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .profile-frame:hover img {
+        transform: scale(1.05);
+      }
+
+      /* Penyesuaian untuk teks Hi!, I'M RAMDAN SUWANDI; agar lebih besar */
+      #hero h1 {
+        font-size: 5rem;
+        line-height: 1.1;
+      }
+      @media (min-width: 768px) {
+        #hero h1 {
+          font-size: 7rem;
+        }
+      }
+
+      /* Penyesuaian tata letak untuk bagian Hero */
+      #hero .container {
+        align-items: center;
+        justify-content: center;
+      }
+      @media (min-width: 768px) {
+        #hero .container {
+          grid-template-columns: 3fr 2fr;
+          gap: 5rem;
+        }
+      }
+
+      /* Penyesuaian untuk teks pengantar agar lebih ringkas */
+      #hero .text-content p {
+        max-width: none;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      /* Menyesuaikan posisi gambar profil */
+      #hero .image-content {
+        margin-top: 2rem;
+        justify-content: center;
+      }
+      @media (min-width: 768px) {
+        #hero .image-content {
+          justify-content: flex-end;
+          margin-top: 0;
+        }
+      }
+
+      /* Desain Navbar Cyberpunk */
+      header {
+        border-bottom: 2px solid #40e0d0;
+        box-shadow: 0 4px 15px rgba(64, 224, 208, 0.2);
+        padding: 1rem 0;
+        background-color: #0d1117;
+      }
+
+      header a {
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease-in-out;
+        position: relative;
+        color: #40e0d0;
+      }
+
+      header a:not(.static) {
+        animation: text-glitch 2s infinite linear alternate-reverse;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 15px #40e0d0;
+      }
+
+      header a:hover {
+        color: #a855f7;
+        text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 15px #a855f7,
+          0 0 20px #a855f7;
+        animation: none; /* Matikan glitch saat di-hover */
+      }
+
+      header a::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: #a855f7;
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.4s ease-out;
+        box-shadow: 0 0 8px #a855f7, 0 0 15px #a855f7;
+      }
+
+      header a:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+
+      /* Efek Glitch/Konslet yang lebih natural */
+      .glitch-text {
+        animation: text-glitch 2s infinite linear alternate-reverse;
+        position: relative;
+        color: #40e0d0;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+          0 0 40px #40e0d0;
+      }
+
+      @keyframes text-glitch {
+        0% {
+          opacity: 1;
+          transform: skewX(0deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0;
+        }
+        5% {
+          opacity: 0.1;
+          transform: skewX(-5deg);
+          text-shadow: none;
+        }
+        10% {
+          opacity: 1;
+          transform: skewX(5deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0;
+        }
+        15% {
+          opacity: 0.5;
+          transform: skewX(-2deg);
+          text-shadow: none;
+        }
+        20% {
+          opacity: 1;
+          transform: skewX(2deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0;
+        }
+        25% {
+          opacity: 0.8;
+          transform: skewX(0deg);
+          text-shadow: 0 0 5px #40e0d0;
+        }
+        100% {
+          opacity: 1;
+          transform: skewX(0deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+            0 0 40px #40e0d0;
+        }
+      }
+
+      /* Glitch lebih agresif untuk scroll */
+      .glitch-on-scroll {
+        animation: text-glitch-aggressive 0.5s linear infinite alternate;
+        opacity: 0.7;
+        text-shadow: 0 0 2px #a855f7, 0 0 5px #a855f7;
+      }
+
+      @keyframes text-glitch-aggressive {
+        0% {
+          transform: translate(0px, 0px) skewX(0deg);
+          text-shadow: 0 0 2px #40e0d0;
+        }
+        20% {
+          transform: translate(-2px, 2px) skewX(5deg);
+          text-shadow: 0 0 5px #a855f7;
+        }
+        40% {
+          transform: translate(2px, -2px) skewX(-5deg);
+          text-shadow: 0 0 2px #40e0d0;
+        }
+        60% {
+          transform: translate(-1px, 1px) skewX(3deg);
+          text-shadow: 0 0 5px #a855f7;
+        }
+        80% {
+          transform: translate(1px, -1px) skewX(-3deg);
+          text-shadow: 0 0 2px #40e0d0;
+        }
+        100% {
+          transform: translate(0px, 0px) skewX(0deg);
+          text-shadow: 0 0 5px #a855f7;
+        }
+      }
+
+      /* Kelas untuk teks statis tanpa animasi */
+      .static-text {
+        animation: none;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+          0 0 40px #40e0d0;
+        color: #40e0d0;
+      }
+
+      /* Perubahan: Gaya Footer Mirip Navbar */
+      footer {
+        background-color: #0d1117;
+        border-top: 2px solid #40e0d0;
+        box-shadow: 0 -4px 15px rgba(64, 224, 208, 0.2);
+        padding: 1.5rem 0;
+        position: relative;
+      }
+
+      footer p {
+        color: #40e0d0;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        animation: text-glitch 2s infinite linear alternate-reverse;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 15px #40e0d0;
+      }
+
+      /* Gaya untuk mobile menu link */
+      #mobile-menu a {
+        color: #e2e8f0;
+        text-shadow: none;
+        transition: all 0.3s ease-in-out;
+      }
+
+      #mobile-menu a:hover {
+        color: #a855f7;
+        text-shadow: 0 0 5px #a855f7;
+        background-color: rgba(168, 85, 247, 0.1);
+      }
+
+      /* CSS Tambahan: Overlay Glitch untuk Transisi Halaman */
+      #glitch-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #0d1117;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 1;
+        transition: opacity 0.5s ease-in-out; /* Dibuat lebih cepat */
+        animation: initial-glitch 1s forwards; /* Durasi animasi utama dipercepat menjadi 1s */
+      }
+
+      #glitch-text-overlay {
+        font-size: 3rem;
+        color: #40e0d0;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0;
+        animation: text-glitch-aggressive 0.5s linear infinite alternate;
+      }
+
+      /* Animasi untuk memudarkan overlay */
+      @keyframes fadeOut {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      /* Animasi Glitch saat Transisi Awal */
+      @keyframes initial-glitch {
+        0% {
+          transform: skew(0deg);
+        }
+        10% {
+          transform: skew(10deg);
+        }
+        20% {
+          transform: skew(-10deg);
+        }
+        30% {
+          transform: skew(5deg);
+        }
+        40% {
+          transform: skew(-5deg);
+        }
+        50% {
+          transform: skew(2deg);
+        }
+        60% {
+          transform: skew(-2deg);
+        }
+        100% {
+          transform: skew(0deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="glitch-overlay">
+      <div id="glitch-text-overlay">LOADING...</div>
+    </div>
+
+    <canvas id="main-canvas"></canvas>
+
+    <header
+      class="fixed top-0 left-0 w-full z-50 bg-[#0d1117]/80 backdrop-blur-md py-4"
+    >
+      <div class="container mx-auto px-4 flex justify-between items-center">
+        <a href="index.html" class="text-2xl font-bold glitch-text"
+          >MINI-PORTFOLIO</a
+        >
+        <nav class="space-x-8 hidden md:flex">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="experience.html">Experience</a>
+          <a href="skills.html">Skills</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button
+          id="mobile-menu-button"
+          class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+        >
+          <svg
+            class="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16m-7 6h7"
+            ></path>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden mt-4">
+        <a
+          href="index.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Home</a
+        >
+        <a
+          href="about.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >About</a
+        >
+        <a
+          href="experience.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Experience</a
+        >
+        <a
+          href="skills.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Skills</a
+        >
+        <a
+          href="achievements.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Achievements</a
+        >
+        <a
+          href="contact.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Contact</a
+        >
+      </div>
+    </header>
+
+    <main class="relative z-10 px-4">
+      <section
+        id="hero"
+        class="min-h-screen flex items-center justify-center pt-24 pb-12"
+      >
+        <div
+          class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+        >
+          <div class="text-content p-6 md:p-12 text-center md:text-left">
+            <h1 class="text-6xl md:text-8xl font-bold mb-4 leading-tight">
+              <span class="static-text">Hi!,<br />I'M </span>
+              <span class="glitch-text text-white">RAMDAN</span><br />
+              <span class="glitch-text text-white">SUWANDI;</span>
+            </h1>
+            <p class="text-base mb-6 max-w-lg mx-auto md:mx-0">
+              "Thanks for visiting My Mini Portfolio. Saya sangat bersemangat
+              untuk berbagi karya dan ide-ide saya dengan kalian. Mari kita
+              bekerja sama untuk menciptakan proyek yang luar biasa. Let's
+              collaborate and achieve great results together!"
+            </p>
+            <div
+              class="flex flex-col md:flex-row gap-4 justify-center md:justify-start"
+            >
+              <a href="projects.html" class="btn-project">See My Projects</a>
+              <a href="#about-section" class="btn-about">Short About Me</a>
+            </div>
+          </div>
+          <div class="image-content flex justify-center md:justify-end">
+            <div class="profile-frame">
+              <img
+                src="assets/images/rr.png"
+                alt="Ramdan Suwandi"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about-section" class="py-16 md:py-24">
+        <div class="container mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-5xl font-bold glitch-text">Short About Me</h2>
+          </div>
+          <div class="max-w-4xl mx-auto text-lg text-center">
+            <p class="mb-6">
+              Hello, I'm Ramdan Suwandi, a dedicated and passionate Informatics
+              Engineering student at Krisnadwipayana University, class of 2021.
+              Over the past three years, I've immersed myself in various aspects
+              of technology and design, developing a deep passion for UI/UX,
+              backend development, software engineering, graphic design, and
+              more.
+            </p>
+            <p class="mb-6">
+              I am always eager to take on new challenges and collaborate with
+              like-minded individuals to create impactful and meaningful work.
+              As I continue to grow and evolve in my career, I remain committed
+              to learning, exploring, and pushing the boundaries of what's
+              possible in the tech and design fields.
+            </p>
+            <p>
+              Feel free to explore my portfolio to see a collection of my
+              projects and accomplishments. I look forward to connecting and
+              potentially collaborating on future endeavors.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="education-section" class="py-16 md:py-24">
+        <div class="container mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-5xl font-bold glitch-text">Education</h2>
+          </div>
+          <div class="md:flex md:items-center md:space-x-8">
+            <div class="md:w-1/2 mb-6 md:mb-0 order-2 md:order-1">
+              <div class="card-image-container">
+                <img
+                  src="assets/images/unkris.jpg"
+                  alt="Universitas Krisnadwipayana"
+                  class="w-full h-auto shadow-md transform transition-transform duration-300"
+                />
+              </div>
+            </div>
+            <div class="md:w-1/2 text-lg order-1 md:order-2">
+              <div class="mb-6">
+                <h3 class="text-3xl font-bold text-white mb-1">
+                  SMPN 17 KOTA BEKASI
+                </h3>
+                <p class="text-gray-400 text-sm">
+                  Jl. Kemang Raya No.80, Jaticempaka, Kec. Pd. Gede, Kota Bks,
+                  Jawa Barat
+                </p>
+                <p class="text-cyan-400 text-sm">Jan 2015 - Jan 2017</p>
+              </div>
+              <div class="mb-6">
+                <h3 class="text-3xl font-bold text-white mb-1">
+                  SMK BHAKTI PERSADA
+                </h3>
+                <p class="text-gray-400 text-sm">
+                  Jl. Antara Dalam, Jatimakmur, Kec. Pd. Gede, Kota Bks, Jawa
+                  Barat
+                </p>
+                <p class="text-cyan-400 text-sm">
+                  Teknologi Komputer & Jaringan (2021)
+                </p>
+              </div>
+              <div>
+                <h3 class="text-3xl font-bold text-white mb-1">
+                  UNIVERSITAS KRISNADWIPAYANA
+                </h3>
+                <p class="text-gray-400 text-sm">
+                  Jalan Raya Jatiwaringin, Jaticempaka, Kec. Pd. Gede, Kota Bks,
+                  Jawa Barat
+                </p>
+                <p class="text-cyan-400 text-sm">
+                  Informatics Engineering - 2021 - Now
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="organizations-section" class="py-16 md:py-24">
+        <div class="container mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-5xl font-bold glitch-text">Organizations</h2>
+          </div>
+          <div class="md:flex md:items-center md:space-x-8">
+            <div class="md:w-1/2 mb-6 md:mb-0">
+              <div class="card-image-container">
+                <img
+                  src="assets/images/rekorr.jpg"
+                  alt="REKOR.ID Office"
+                  class="w-full h-auto shadow-md transform transition-transform duration-300"
+                />
+              </div>
+            </div>
+            <div class="md:w-1/2 text-lg">
+              <h3 class="text-3xl font-bold glitch-text text-cyan-400 mb-2">
+                REKOR.ID (Rekan Kolaborasi Indonesia)
+              </h3>
+              <p class="text-gray-400">
+                Pondok Gede, Bekasi - Indonesia | Jul 2023 - NOW
+              </p>
+              <p class="text-lg font-semibold text-cyan-400">
+                Co-Founder & IT Specialist
+              </p>
+              <p class="mb-2">
+                Sebagai Co-Founder dan IT Specialist di REKOR.ID, saya memimpin
+                inisiatif teknologi, memastikan platform digital, sistem data,
+                dan alat kolaboratif dikelola secara efektif untuk mendukung
+                kegiatan organisasi. REKOR.ID dimulai sebagai gerakan sosial
+                akar rumput dan telah berkembang menjadi platform yang diakui
+                untuk pendidikan, keterlibatan sipil, dan kesadaran nasional.
+                Saya berkontribusi dengan membangun dan memelihara solusi IT
+                yang memungkinkan transparansi, penanganan data yang aman, dan
+                komunikasi yang andal. Pengalaman ini tidak hanya mempertajam
+                keahlian teknis saya tetapi juga memperkenalkan saya pada
+                persimpangan teknologi, politik, dan hukum
+              </p>
+              <p>
+                Memimpin operasi IT, termasuk membangun dan memelihara
+                infrastruktur digital, sistem data yang aman, dan platform
+                kolaboratif. Mengembangkan dan meluncurkan SUARA-KITA
+                (suara-kita-6q1e.vercel.app), platform web lengkap bagi warga
+                untuk menyuarakan aspirasi. Mengintegrasikan solusi IT ke dalam
+                kampanye advokasi, forum publik, dan proyek jurnalistik.
+                Memperkuat kredibilitas organisasi dengan menggabungkan keahlian
+                teknis dengan kesadaran akan isu-isu politik, hukum, dan sosial.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-gray-400 text-center p-4 mt-8">
+      <div class="container mx-auto">
+        <p class="glitch-text" id="footer-copyright">
+          &copy; 2025 Ramdan Suwandi. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Animasi Transisi Glitch saat Halaman Dimuat
+      document.addEventListener("DOMContentLoaded", () => {
+        const overlay = document.getElementById("glitch-overlay");
+        const mainContent = document.querySelector(
+          "body > *:not(#glitch-overlay)"
+        );
+
+        // Sembunyikan konten utama sementara overlay aktif
+        mainContent.style.visibility = "hidden";
+
+        // Setelah animasi overlay selesai, hapus overlay
+        setTimeout(() => {
+          overlay.style.opacity = "0";
+          mainContent.style.visibility = "visible";
+          setTimeout(() => {
+            overlay.remove();
+          }, 500); // Waktu yang sama dengan transisi opacity (0.5s)
+        }, 1000); // Waktu animasi awal, sesuaikan dengan durasi animasi CSS `initial-glitch` (1s)
+
+        // Navigasi Mobile
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        if (mobileMenuButton && mobileMenu) {
+          mobileMenuButton.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+          });
+        }
+
+        const navLinks = mobileMenu.querySelectorAll("a");
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (!mobileMenu.classList.contains("hidden")) {
+              mobileMenu.classList.add("hidden");
+            }
+          });
+        });
+
+        // Animasi Glitch saat Scrolling
+        const elementsToGlitch = document.querySelectorAll(".glitch-text");
+        let scrollTimeout;
+
+        window.addEventListener("scroll", () => {
+          elementsToGlitch.forEach((el) => {
+            // Terapkan efek glitch pada elemen-elemen yang relevan
+            el.classList.add("glitch-on-scroll");
+          });
+
+          // Hapus efek glitch setelah beberapa saat (misal 300ms)
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(() => {
+            elementsToGlitch.forEach((el) => {
+              el.classList.remove("glitch-on-scroll");
+            });
+          }, 300);
+        });
+      });
+
+      // Animasi Latar Belakang - Jaringan Informatik & Geometris Simpel
+      const canvas = document.getElementById("main-canvas");
+      const ctx = canvas.getContext("2d");
+      let canvasWidth, canvasHeight;
+
+      const nodes = [];
+      const nodeCount = 70;
+      const connectionDistance = 300;
+
+      class Node {
+        constructor() {
+          this.x = Math.random() * canvasWidth;
+          this.y = Math.random() * canvasHeight;
+          this.dx = (Math.random() - 0.5) * 0.5;
+          this.dy = (Math.random() - 0.5) * 0.5;
+          this.radius = 2;
+        }
+
+        update() {
+          this.x += this.dx;
+          this.y += this.dy;
+
+          if (this.x < 0 || this.x > canvasWidth) this.dx *= -1;
+          if (this.y < 0 || this.y > canvasHeight) this.dy *= -1;
+        }
+
+        draw() {
+          ctx.fillStyle = "rgba(64, 224, 208, 0.8)";
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function initCanvas() {
+        canvasWidth = canvas.width = window.innerWidth;
+        canvasHeight = canvas.height = document.documentElement.scrollHeight;
+
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        nodes.length = 0;
+        for (let i = 0; i < nodeCount; i++) {
+          nodes.push(new Node());
+        }
+      }
+
+      function drawGeometricShapes() {
+        // Segitiga besar
+        ctx.beginPath();
+        ctx.moveTo(canvasWidth * 0.2, canvasHeight * 0.8);
+        ctx.lineTo(canvasWidth * 0.8, canvasHeight * 0.8);
+        ctx.lineTo(canvasWidth * 0.5, canvasHeight * 0.2);
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(168, 85, 247, 0.07)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Persegi panjang miring
+        ctx.beginPath();
+        ctx.rect(
+          canvasWidth * 0.1,
+          canvasHeight * 0.1,
+          canvasWidth * 0.3,
+          canvasHeight * 0.2
+        );
+        ctx.setTransform(1, 0.1, 0, 1, 0, 0);
+        ctx.strokeStyle = "rgba(64, 224, 208, 0.07)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+      }
+
+      function animate() {
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        drawGeometricShapes();
+
+        // Menggambar jaringan
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const node1 = nodes[i];
+            const node2 = nodes[j];
+            const distance = Math.sqrt(
+              Math.pow(node1.x - node2.x, 2) + Math.pow(node1.y - node2.y, 2)
+            );
+
+            if (distance < connectionDistance) {
+              ctx.strokeStyle = `rgba(168, 85, 247, ${
+                0.6 - distance / connectionDistance / 1.5
+              })`;
+              ctx.lineWidth = 2;
+
+              ctx.beginPath();
+              ctx.moveTo(node1.x, node1.y);
+              ctx.lineTo(node2.x, node2.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        nodes.forEach((node) => {
+          node.update();
+          node.draw();
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", initCanvas);
+      initCanvas();
+      animate();
+    </script>
+  </body>
+</html>

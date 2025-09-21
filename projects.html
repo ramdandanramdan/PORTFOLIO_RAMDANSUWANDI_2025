@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects - Ramdan Suwandi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* CSS umum dan tipografi */
+      body {
+        background-color: #0d1117;
+        color: #e2e8f0;
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Latar belakang kanvas utama - HARUS HITAM */
+      #main-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        background: #000000;
+      }
+
+      /* Efek neon untuk teks (tetap) */
+      .neon-text {
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+          0 0 40px #40e0d0;
+        color: #40e0d0;
+      }
+
+      /* Gaya kartu dan tombol (tetap) */
+      .cyber-card {
+        background: #161b22;
+        box-shadow: 0 0 15px rgba(255, 0, 255, 0.2);
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        position: relative;
+      }
+
+      .cyber-card:hover {
+        transform: translateY(-10px) scale(1.05) perspective(1000px)
+          rotateY(5deg) rotateX(2deg);
+        box-shadow: 5px 5px 25px rgba(255, 0, 255, 0.4),
+          0 0 20px rgba(64, 224, 208, 0.6);
+      }
+
+      .btn-project {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        background-color: transparent;
+        border: 2px solid #a855f7;
+        color: #a855f7;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+      }
+
+      .btn-project:hover {
+        background-color: #a855f7;
+        color: #1a202c;
+        box-shadow: 0 0 20px #a855f7;
+      }
+
+      .btn-about {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        background-color: #40e0d0;
+        color: #1a202c;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 0 10px rgba(64, 224, 208, 0.5);
+      }
+
+      .btn-about:hover {
+        background-color: #5fffe0;
+        box-shadow: 0 0 20px #40e0d0;
+      }
+
+      /* Desain Navbar Cyberpunk */
+      header {
+        border-bottom: 2px solid #40e0d0;
+        box-shadow: 0 4px 15px rgba(64, 224, 208, 0.2);
+        padding: 1rem 0;
+        background-color: #0d1117;
+      }
+
+      header a {
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease-in-out;
+        position: relative;
+        color: #40e0d0;
+      }
+
+      header a:not(.static) {
+        animation: text-glitch 2s infinite linear alternate-reverse;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 15px #40e0d0;
+      }
+
+      header a:hover {
+        color: #a855f7;
+        text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 15px #a855f7,
+          0 0 20px #a855f7;
+        animation: none;
+      }
+
+      header a::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: #a855f7;
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.4s ease-out;
+        box-shadow: 0 0 8px #a855f7, 0 0 15px #a855f7;
+      }
+
+      header a:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+
+      /* Efek Glitch/Konslet yang lebih natural */
+      .glitch-text {
+        animation: text-glitch 2s infinite linear alternate-reverse;
+        position: relative;
+        color: #40e0d0;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+          0 0 40px #40e0d0;
+      }
+
+      @keyframes text-glitch {
+        0% {
+          opacity: 1;
+          transform: skewX(0deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0;
+        }
+        5% {
+          opacity: 0.1;
+          transform: skewX(-5deg);
+          text-shadow: none;
+        }
+        10% {
+          opacity: 1;
+          transform: skewX(5deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0;
+        }
+        15% {
+          opacity: 0.5;
+          transform: skewX(-2deg);
+          text-shadow: none;
+        }
+        20% {
+          opacity: 1;
+          transform: skewX(2deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0;
+        }
+        25% {
+          opacity: 0.8;
+          transform: skewX(0deg);
+          text-shadow: 0 0 5px #40e0d0;
+        }
+        100% {
+          opacity: 1;
+          transform: skewX(0deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+            0 0 40px #40e0d0;
+        }
+      }
+
+      /* Glitch lebih agresif untuk scroll */
+      .glitch-on-scroll {
+        animation: text-glitch-aggressive 0.5s linear infinite alternate;
+        opacity: 0.7;
+        text-shadow: 0 0 2px #a855f7, 0 0 5px #a855f7;
+      }
+
+      @keyframes text-glitch-aggressive {
+        0% {
+          transform: translate(0px, 0px) skewX(0deg);
+          text-shadow: 0 0 2px #40e0d0;
+        }
+        20% {
+          transform: translate(-2px, 2px) skewX(5deg);
+          text-shadow: 0 0 5px #a855f7;
+        }
+        40% {
+          transform: translate(2px, -2px) skewX(-5deg);
+          text-shadow: 0 0 2px #40e0d0;
+        }
+        60% {
+          transform: translate(-1px, 1px) skewX(3deg);
+          text-shadow: 0 0 5px #a855f7;
+        }
+        80% {
+          transform: translate(1px, -1px) skewX(-3deg);
+          text-shadow: 0 0 2px #40e0d0;
+        }
+        100% {
+          transform: translate(0px, 0px) skewX(0deg);
+          text-shadow: 0 0 5px #a855f7;
+        }
+      }
+
+      /* Kelas untuk teks statis tanpa animasi */
+      .static-text {
+        animation: none;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+          0 0 40px #40e0d0;
+        color: #40e0d0;
+      }
+
+      /* Perubahan: Gaya Footer Mirip Navbar */
+      footer {
+        background-color: #0d1117;
+        border-top: 2px solid #40e0d0;
+        box-shadow: 0 -4px 15px rgba(64, 224, 208, 0.2);
+        padding: 1.5rem 0;
+        position: relative;
+      }
+
+      footer p {
+        color: #40e0d0;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        animation: text-glitch 2s infinite linear alternate-reverse;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 15px #40e0d0;
+      }
+
+      /* Gaya untuk mobile menu link */
+      #mobile-menu a {
+        color: #e2e8f0;
+        text-shadow: none;
+        transition: all 0.3s ease-in-out;
+      }
+
+      #mobile-menu a:hover {
+        color: #a855f7;
+        text-shadow: 0 0 5px #a855f7;
+        background-color: rgba(168, 85, 247, 0.1);
+      }
+
+      /* CSS Tambahan: Overlay Glitch untuk Transisi Halaman */
+      #glitch-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #0d1117;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 1;
+        transition: opacity 0.5s ease-in-out;
+        animation: initial-glitch 1s forwards;
+      }
+
+      #glitch-text-overlay {
+        font-size: 3rem;
+        color: #40e0d0;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0;
+        animation: text-glitch-aggressive 0.5s linear infinite alternate;
+      }
+
+      /* Animasi untuk memudarkan overlay */
+      @keyframes fadeOut {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      /* Animasi Glitch saat Transisi Awal */
+      @keyframes initial-glitch {
+        0% {
+          transform: skew(0deg);
+        }
+        10% {
+          transform: skew(10deg);
+        }
+        20% {
+          transform: skew(-10deg);
+        }
+        30% {
+          transform: skew(5deg);
+        }
+        40% {
+          transform: skew(-5deg);
+        }
+        50% {
+          transform: skew(2deg);
+        }
+        60% {
+          transform: skew(-2deg);
+        }
+        100% {
+          transform: skew(0deg);
+        }
+      }
+
+      .project-card {
+        background: #161b22;
+        border: 2px solid #2d3748;
+        box-shadow: 0 0 15px rgba(255, 0, 255, 0.2);
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        position: relative;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        border-color: #a855f7;
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.6),
+          0 0 15px rgba(64, 224, 208, 0.4);
+      }
+
+      .project-title {
+        color: #40e0d0;
+        text-shadow: 0 0 8px #40e0d0;
+        font-weight: 700;
+      }
+
+      .project-link {
+        color: #a855f7;
+        font-weight: 600;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .project-link::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        bottom: -3px;
+        left: 0;
+        background-color: #a855f7;
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.4s ease-out;
+      }
+
+      .project-link:hover {
+        color: #fff;
+        text-shadow: 0 0 5px #fff;
+      }
+
+      .project-link:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+
+      .project-image {
+        width: 100%;
+        height: auto;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .project-card:hover .project-image {
+        transform: scale(1.02);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="glitch-overlay">
+      <div id="glitch-text-overlay">LOADING...</div>
+    </div>
+
+    <canvas id="main-canvas"></canvas>
+
+    <header
+      class="fixed top-0 left-0 w-full z-50 bg-[#0d1117]/80 backdrop-blur-md py-4"
+    >
+      <div class="container mx-auto px-4 flex justify-between items-center">
+        <a href="index.html" class="text-2xl font-bold glitch-text"
+          >MINI-PORTFOLIO</a
+        >
+        <nav class="space-x-8 hidden md:flex">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="experience.html">Experience</a>
+          <a href="skills.html">Skills</a>
+          <a href="projects.html">Projects</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button
+          id="mobile-menu-button"
+          class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+        >
+          <svg
+            class="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16m-7 6h7"
+            ></path>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden mt-4">
+        <a
+          href="index.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Home</a
+        >
+        <a
+          href="about.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >About</a
+        >
+        <a
+          href="experience.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Experience</a
+        >
+        <a
+          href="skills.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Skills</a
+        >
+        <a
+          href="projects.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Projects</a
+        >
+        <a
+          href="achievements.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Achievements</a
+        >
+        <a
+          href="contact.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Contact</a
+        >
+      </div>
+    </header>
+
+    <main class="relative z-10 px-4 pt-24 pb-12">
+      <section
+        id="projects"
+        class="min-h-screen flex flex-col items-center justify-center py-16"
+      >
+        <div class="container mx-auto max-w-7xl">
+          <div class="text-center mb-12 md:mb-16">
+            <h1 class="text-5xl md:text-7xl font-bold glitch-text">
+              My Projects
+            </h1>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/mybook.png"
+                alt="Website E-commerce"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                UI/UX PROTOTYPING " MY BOOK "
+              </h3>
+              <p class="text-gray-400 mb-4">
+                Creating the UI/UX prototype for "MY BOOK" was a journey of
+                turning a simple idea into a tangible design. The process
+                involved sketching countless wireframes, refining user flows,
+                and obsessively perfecting every button and icon. My goal was to
+                build an intuitive interface that felt like a natural extension
+                of a user's mind, making the experience of organizing and
+                reading books seamless. The final prototype wasn't just a
+                collection of screens; it was a blueprint for a user-centered
+                product, a visual representation of how good design can make an
+                everyday task both simple and delightful.
+              </p>
+              <a
+                href="https://www.figma.com/design/9PsF1ej8Qw4kTO3KolXhs5/PROJECT---MY-BOOK?node-id=0-1&t=3ezwElTYT7zfkhV2-1"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/porfolio1.png"
+                alt="Aplikasi To-Do List"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                PORFOLIO 2022
+              </h3>
+              <p class="text-gray-400 mb-4">
+                My 2022 portfolio is more than a collection of past projects;
+                it's a visual timeline of my growth. It showcases my most
+                significant work from the year, each piece representing a new
+                skill learned or a problem solved. From small-scale passion
+                projects to larger, collaborative efforts, the portfolio
+                reflects my dedication to improving my craft. It’s a testament
+                to the challenges I overcame and the creativity I poured into my
+                work, offering a concise overview of what I've accomplished and
+                where I'm headed.
+              </p>
+              <a
+                href="https://ramdansuwandi.wordpress.com/"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/ramchainn.png"
+                alt="Website Portfolio"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                LANDING PAGE - RAMDANCHAIN.EXCHANGE
+              </h3>
+              <p class="text-gray-400 mb-4">
+                The landing page for RAMDANCHAIN.EXCHANGE was designed to be
+                more than just a welcome screen; it was a powerful first
+                impression. My goal was to communicate trust and innovation in a
+                single scroll. The design focused on clean, modern visuals and
+                direct, persuasive copy that immediately explained the
+                platform's value. Every element, from the hero image to the
+                call-to-action button, was meticulously crafted to guide users
+                toward a seamless experience. It was a digital front door, built
+                to welcome visitors and instantly convey the security and
+                efficiency of the entire exchange.
+              </p>
+              <a
+                href="https://landing-page-ram-chain-exchange.vercel.app/"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/ramdanresidence.png"
+                alt="RESTful API for Blog"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                UI/UX PROTOTYPING - RAMDAN RESIDENCE
+              </h3>
+              <p class="text-gray-400 mb-4">
+                The UI/UX prototyping for RAMDAN RESIDENCE was about more than
+                just aesthetics; it was about creating a sense of home. My focus
+                was on designing an intuitive and elegant digital experience
+                that mirrored the luxury of the property itself. The prototype
+                showcased a seamless journey, from browsing floor plans to
+                scheduling virtual tours with a single tap. Every element—from
+                the high-resolution imagery to the interactive maps—was
+                meticulously crafted to make users feel connected to their
+                future home long before they even visited.
+              </p>
+              <a
+                href="https://www.figma.com/design/3ZzrRo2JMFiybqF4UHXUpr/LONG-PROJECT-RAMDAN-RESIDENCE?node-id=0-1&t=zjPQkI5dqaA0jD9l-1"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/showroomramdan.png"
+                alt="Aplikasi Cuaca"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                SHOWROOM RAMDAN
+              </h3>
+              <p class="text-gray-400 mb-4">
+                The landing page for SHOWROOM RAMDAN was designed to be a
+                digital window into an exclusive experience. Our goal was to
+                create an elegant and intuitive interface that felt as premium
+                as the products it featured. The design emphasized high-quality
+                photography, a clean layout, and a clear user journey, guiding
+                visitors from a simple inquiry to a scheduled appointment. This
+                page wasn't just about showcasing products; it was about
+                building anticipation and trust, ensuring that the first
+                interaction with our brand was as seamless and memorable as the
+                last.
+              </p>
+              <a
+                href="https://landing-page-showroomramdan.vercel.app/"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/laundryku.png"
+                alt="Kuis Interaktif"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                UI/UX LAUNDYKU - DIBIMBING PROJECT
+              </h3>
+              <p class="text-gray-400 mb-4">
+                The UI/UX prototyping for LAUNDRYKU was a focused exercise in
+                problem-solving and user-centered design. Guided by a mentor, my
+                goal was to transform the cluttered process of doing laundry
+                into a simple, efficient app. I focused on creating an intuitive
+                flow, from scheduling a pickup to tracking an order in
+                real-time. The final prototype wasn't just a design; it was a
+                solution, a testament to how clear communication and a
+                streamlined interface can make an everyday chore feel
+                effortless.
+              </p>
+              <a
+                href="https://www.figma.com/design/ENmIYCs30lPGMsFjJWDNXX/TASK_RAMDANSUWANDI_UI-UX?node-id=0-1&t=XyWXSC5lqNKRPdrD-1"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/ramdanzenith.png"
+                alt="Kuis Interaktif"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                LANDING PAGE - RAMDAN ZENITH
+              </h3>
+              <p class="text-gray-400 mb-4">
+                The landing page for RAMDAN ZENITH was designed to be a digital
+                showcase of a premium product. Our goal was to create an elegant
+                and impactful first impression that resonated with a high-end
+                audience. The design focused on a clean, minimalist layout,
+                high-resolution visuals, and a compelling headline that
+                immediately conveyed the product's unique value. Every element
+                was crafted to build anticipation and guide the user toward a
+                clear call to action, making the experience feel both exclusive
+                and effortless.
+              </p>
+              <a
+                href="https://landing-page-ramdan-zenith-creation.vercel.app/"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/cryptostudents.png"
+                alt="Kuis Interaktif"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                LANDING PAGE - CRYPTO STUDENTS 3D COIN
+              </h3>
+              <p class="text-gray-400 mb-4">
+                The landing page for CRYPTO STUDENTS 3D COIN was designed to be
+                a vibrant and educational entry point into the world of
+                cryptocurrency. Our focus was on creating a visually engaging
+                experience with striking 3D graphics that simplified complex
+                financial concepts. The design used bold colors and clear,
+                concise text to explain the coin's purpose and its benefits for
+                students. This page was more than a promotional tool; it was an
+                interactive guide, built to demystify crypto and empower a new
+                generation of users.
+              </p>
+              <a
+                href="https://crytpo-students.vercel.app/"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/geminichatbot.png"
+                alt="Kuis Interaktif"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                GEMINI CHAT BOT AI WITH API GEMINI
+              </h3>
+              <p class="text-gray-400 mb-4">
+                The GEMINI CHAT BOT AI project was my first deep dive into the
+                power of generative AI. Using the GEMINI API, my goal was to
+                build a bot that could hold a coherent, engaging conversation. I
+                spent countless hours fine-tuning the code and feeding it data
+                to ensure its responses were natural and helpful. The final
+                product wasn't just a script; it was a testament to how API
+                integration can unlock incredible capabilities, transforming a
+                static application into a dynamic, intelligent entity. This
+                project showed me the true potential of AI to revolutionize user
+                interaction.
+              </p>
+              <a
+                href="https://chatbot-rose-mu-31.vercel.app/"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/RAMDANFLIX.png"
+                alt="Kuis Interaktif"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                WEBSITE RAMDAN FLIX ( NO HOSTING VIDEO ONLY )
+              </h3>
+              <p class="text-gray-400 mb-4">
+                I've successfully developed RAMDAN FLIX, a digital streaming
+                platform I created to be a future competitor to giants like
+                Netflix by providing a destination for official, new-release
+                movies. This project was meticulously built on a robust tech
+                stack, using PHP and the CodeIgniter framework for the powerful
+                backend, and a modern, responsive frontend designed with
+                Tailwind CSS and interactive JavaScript. While the platform is
+                not yet hosted and currently exists as a "video-only" showcase,
+                this phase has allowed me to perfect the user experience and
+                interface, and I'm excited for the next steps of securing
+                official content and launching the site to a global audience.
+              </p>
+              <a
+                href="https://drive.google.com/file/d/1541LGRFLO34_O1pVXznAMdvqE6P2G2ck/view?usp=drive_link"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/SWARAKITA.png"
+                alt="Kuis Interaktif"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                WEBSITE SUARA-KITA ( NO HOSTING VIDEO ONLY )
+              </h3>
+              <p class="text-gray-400 mb-4">
+                I've successfully developed SUARA-KITA, an important platform I
+                created to serve as a voice for the people. This website is
+                specifically designed to facilitate the delivery of aspirations
+                from citizens, students, and employees, providing a direct
+                channel for their opinions to be heard. The platform is built on
+                a reliable technological foundation, utilizing PHP and the
+                CodeIgniter 3 framework to ensure robust functionality. A key
+                feature is the administrative system, which allows an admin to
+                manage and organize submitted aspirations using a complete CRUD
+                (Create, Read, Update, Delete) system. While it's currently a
+                "video-only" project and not yet publicly hosted, the core
+                system is fully operational, representing my commitment to
+                building technology that serves the community and empowers
+                individual voices.
+              </p>
+              <a
+                href="https://drive.google.com/file/d/1ZmwIkB9tMZG3boAxQRHjjZ1lpObsjT7g/view?usp=sharing"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+
+            <div class="project-card p-6 rounded-lg text-center">
+              <img
+                src="assets/projects/Tas Brand Senna Grace-Cover.jpg"
+                alt="Kuis Interaktif"
+                class="project-image"
+              />
+              <h3 class="text-2xl font-bold mb-2 project-title">
+                WEBSITE TAS BRAND " SENNA&GRACE " MIDTRANS PAYMENT GATEWAY ( NO HOSTING VIDEO ONLY )
+              </h3>
+              <p class="text-gray-400 mb-4">
+                I have successfully completed a major project for a client,
+                developing a dedicated e-commerce platform for the SENNA&GRACE
+                handbag brand. The client's specific requirements included a
+                fully integrated payment gateway with Midtrans, ensuring a
+                comprehensive range of payment methods were available. The
+                entire website was built from the ground up using PHP Native for
+                robust backend functionality and Tailwind CSS for a modern,
+                responsive user interface. This complex project also involved
+                creating a dual-administrator system: one for managing products
+                with complete CRUD (Create, Read, Update, Delete) functionality
+                and a second, provided directly by Midtrans, for detailed
+                transaction management. This project stands as a testament to my
+                ability to deliver a sophisticated and professionally integrated
+                e-commerce solution.
+              </p>
+              <a
+                href="https://drive.google.com/file/d/1Bb_-aGRoMXQmxbYfn8vEdMAxdkq73egW/view?usp=sharing"
+                target="_blank"
+                class="project-link"
+                >Lihat Proyek &rarr;</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-gray-400 text-center p-4 mt-8">
+      <div class="container mx-auto">
+        <p class="glitch-text" id="footer-copyright">
+          &copy; 2025 Ramdan Suwandi. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Animasi Transisi Glitch saat Halaman Dimuat
+      document.addEventListener("DOMContentLoaded", () => {
+        const overlay = document.getElementById("glitch-overlay");
+        const mainContent = document.querySelector(
+          "body > *:not(#glitch-overlay)"
+        );
+
+        // Sembunyikan konten utama sementara overlay aktif
+        mainContent.style.visibility = "hidden";
+
+        // Setelah animasi overlay selesai, hapus overlay
+        setTimeout(() => {
+          overlay.style.opacity = "0";
+          mainContent.style.visibility = "visible";
+          setTimeout(() => {
+            overlay.remove();
+          }, 500);
+        }, 1000);
+
+        // Navigasi Mobile
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        if (mobileMenuButton && mobileMenu) {
+          mobileMenuButton.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+          });
+        }
+
+        const navLinks = mobileMenu.querySelectorAll("a");
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (!mobileMenu.classList.contains("hidden")) {
+              mobileMenu.classList.add("hidden");
+            }
+          });
+        });
+
+        // Animasi Glitch saat Scrolling
+        const elementsToGlitch = document.querySelectorAll(".glitch-text");
+        let scrollTimeout;
+
+        window.addEventListener("scroll", () => {
+          elementsToGlitch.forEach((el) => {
+            el.classList.add("glitch-on-scroll");
+          });
+
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(() => {
+            elementsToGlitch.forEach((el) => {
+              el.classList.remove("glitch-on-scroll");
+            });
+          }, 300);
+        });
+      });
+
+      // Animasi Latar Belakang - Jaringan Informatik & Geometris Simpel
+      const canvas = document.getElementById("main-canvas");
+      const ctx = canvas.getContext("2d");
+      let canvasWidth, canvasHeight;
+
+      const nodes = [];
+      const nodeCount = 70;
+      const connectionDistance = 300;
+
+      class Node {
+        constructor() {
+          this.x = Math.random() * canvasWidth;
+          this.y = Math.random() * canvasHeight;
+          this.dx = (Math.random() - 0.5) * 0.5;
+          this.dy = (Math.random() - 0.5) * 0.5;
+          this.radius = 2;
+        }
+
+        update() {
+          this.x += this.dx;
+          this.y += this.dy;
+
+          if (this.x < 0 || this.x > canvasWidth) this.dx *= -1;
+          if (this.y < 0 || this.y > canvasHeight) this.dy *= -1;
+        }
+
+        draw() {
+          ctx.fillStyle = "rgba(64, 224, 208, 0.8)";
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function initCanvas() {
+        canvasWidth = canvas.width = window.innerWidth;
+        canvasHeight = canvas.height = document.documentElement.scrollHeight;
+
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        nodes.length = 0;
+        for (let i = 0; i < nodeCount; i++) {
+          nodes.push(new Node());
+        }
+      }
+
+      function drawGeometricShapes() {
+        // Segitiga besar
+        ctx.beginPath();
+        ctx.moveTo(canvasWidth * 0.2, canvasHeight * 0.8);
+        ctx.lineTo(canvasWidth * 0.8, canvasHeight * 0.8);
+        ctx.lineTo(canvasWidth * 0.5, canvasHeight * 0.2);
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(168, 85, 247, 0.07)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Persegi panjang miring
+        ctx.beginPath();
+        ctx.rect(
+          canvasWidth * 0.1,
+          canvasHeight * 0.1,
+          canvasWidth * 0.3,
+          canvasHeight * 0.2
+        );
+        ctx.setTransform(1, 0.1, 0, 1, 0, 0);
+        ctx.strokeStyle = "rgba(64, 224, 208, 0.07)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+      }
+
+      function animate() {
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        drawGeometricShapes();
+
+        // Menggambar jaringan
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const node1 = nodes[i];
+            const node2 = nodes[j];
+            const distance = Math.sqrt(
+              Math.pow(node1.x - node2.x, 2) + Math.pow(node1.y - node2.y, 2)
+            );
+
+            if (distance < connectionDistance) {
+              ctx.strokeStyle = `rgba(168, 85, 247, ${
+                0.6 - distance / connectionDistance / 1.5
+              })`;
+              ctx.lineWidth = 2;
+
+              ctx.beginPath();
+              ctx.moveTo(node1.x, node1.y);
+              ctx.lineTo(node2.x, node2.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        nodes.forEach((node) => {
+          node.update();
+          node.draw();
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", initCanvas);
+      initCanvas();
+      animate();
+    </script>
+  </body>
+</html>

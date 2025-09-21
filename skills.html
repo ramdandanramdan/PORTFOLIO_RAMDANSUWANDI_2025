@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills - Ramdan Suwandi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* CSS umum dan tipografi */
+      body {
+        background-color: #0d1117;
+        color: #e2e8f0;
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Latar belakang kanvas utama - HARUS HITAM */
+      #main-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        background: #000000;
+      }
+
+      /* Efek neon untuk teks (tetap) */
+      .neon-text {
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+          0 0 40px #40e0d0;
+        color: #40e0d0;
+      }
+
+      /* Gaya kartu dan tombol (tetap) */
+      .cyber-card {
+        background: #161b22;
+        box-shadow: 0 0 15px rgba(255, 0, 255, 0.2);
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        position: relative;
+      }
+
+      .cyber-card:hover {
+        transform: translateY(-10px) scale(1.05) perspective(1000px)
+          rotateY(5deg) rotateX(2deg);
+        box-shadow: 5px 5px 25px rgba(255, 0, 255, 0.4),
+          0 0 20px rgba(64, 224, 208, 0.6);
+      }
+
+      .btn-project {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        background-color: transparent;
+        border: 2px solid #a855f7;
+        color: #a855f7;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+      }
+
+      .btn-project:hover {
+        background-color: #a855f7;
+        color: #1a202c;
+        box-shadow: 0 0 20px #a855f7;
+      }
+
+      .btn-about {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        background-color: #40e0d0;
+        color: #1a202c;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 0 10px rgba(64, 224, 208, 0.5);
+      }
+
+      .btn-about:hover {
+        background-color: #5fffe0;
+        box-shadow: 0 0 20px #40e0d0;
+      }
+
+      /* Desain Navbar Cyberpunk */
+      header {
+        border-bottom: 2px solid #40e0d0;
+        box-shadow: 0 4px 15px rgba(64, 224, 208, 0.2);
+        padding: 1rem 0;
+        background-color: #0d1117;
+      }
+
+      header a {
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease-in-out;
+        position: relative;
+        color: #40e0d0;
+      }
+
+      header a:not(.static) {
+        animation: text-glitch 2s infinite linear alternate-reverse;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 15px #40e0d0;
+      }
+
+      header a:hover {
+        color: #a855f7;
+        text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 15px #a855f7,
+          0 0 20px #a855f7;
+        animation: none;
+      }
+
+      header a::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: #a855f7;
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.4s ease-out;
+        box-shadow: 0 0 8px #a855f7, 0 0 15px #a855f7;
+      }
+
+      header a:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+
+      /* Efek Glitch/Konslet yang lebih natural */
+      .glitch-text {
+        animation: text-glitch 2s infinite linear alternate-reverse;
+        position: relative;
+        color: #40e0d0;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+          0 0 40px #40e0d0;
+      }
+
+      @keyframes text-glitch {
+        0% {
+          opacity: 1;
+          transform: skewX(0deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0;
+        }
+        5% {
+          opacity: 0.1;
+          transform: skewX(-5deg);
+          text-shadow: none;
+        }
+        10% {
+          opacity: 1;
+          transform: skewX(5deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0;
+        }
+        15% {
+          opacity: 0.5;
+          transform: skewX(-2deg);
+          text-shadow: none;
+        }
+        20% {
+          opacity: 1;
+          transform: skewX(2deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0;
+        }
+        25% {
+          opacity: 0.8;
+          transform: skewX(0deg);
+          text-shadow: 0 0 5px #40e0d0;
+        }
+        100% {
+          opacity: 1;
+          transform: skewX(0deg);
+          text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+            0 0 40px #40e0d0;
+        }
+      }
+
+      /* Glitch lebih agresif untuk scroll */
+      .glitch-on-scroll {
+        animation: text-glitch-aggressive 0.5s linear infinite alternate;
+        opacity: 0.7;
+        text-shadow: 0 0 2px #a855f7, 0 0 5px #a855f7;
+      }
+
+      @keyframes text-glitch-aggressive {
+        0% {
+          transform: translate(0px, 0px) skewX(0deg);
+          text-shadow: 0 0 2px #40e0d0;
+        }
+        20% {
+          transform: translate(-2px, 2px) skewX(5deg);
+          text-shadow: 0 0 5px #a855f7;
+        }
+        40% {
+          transform: translate(2px, -2px) skewX(-5deg);
+          text-shadow: 0 0 2px #40e0d0;
+        }
+        60% {
+          transform: translate(-1px, 1px) skewX(3deg);
+          text-shadow: 0 0 5px #a855f7;
+        }
+        80% {
+          transform: translate(1px, -1px) skewX(-3deg);
+          text-shadow: 0 0 2px #40e0d0;
+        }
+        100% {
+          transform: translate(0px, 0px) skewX(0deg);
+          text-shadow: 0 0 5px #a855f7;
+        }
+      }
+
+      /* Kelas untuk teks statis tanpa animasi */
+      .static-text {
+        animation: none;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0,
+          0 0 40px #40e0d0;
+        color: #40e0d0;
+      }
+
+      /* Perubahan: Gaya Footer Mirip Navbar */
+      footer {
+        background-color: #0d1117;
+        border-top: 2px solid #40e0d0;
+        box-shadow: 0 -4px 15px rgba(64, 224, 208, 0.2);
+        padding: 1.5rem 0;
+        position: relative;
+      }
+
+      footer p {
+        color: #40e0d0;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        animation: text-glitch 2s infinite linear alternate-reverse;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 15px #40e0d0;
+      }
+
+      /* Gaya untuk mobile menu link */
+      #mobile-menu a {
+        color: #e2e8f0;
+        text-shadow: none;
+        transition: all 0.3s ease-in-out;
+      }
+
+      #mobile-menu a:hover {
+        color: #a855f7;
+        text-shadow: 0 0 5px #a855f7;
+        background-color: rgba(168, 85, 247, 0.1);
+      }
+
+      /* CSS Tambahan: Overlay Glitch untuk Transisi Halaman */
+      #glitch-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #0d1117;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 1;
+        transition: opacity 0.5s ease-in-out;
+        animation: initial-glitch 1s forwards;
+      }
+
+      #glitch-text-overlay {
+        font-size: 3rem;
+        color: #40e0d0;
+        text-shadow: 0 0 5px #40e0d0, 0 0 10px #40e0d0, 0 0 20px #40e0d0;
+        animation: text-glitch-aggressive 0.5s linear infinite alternate;
+      }
+
+      /* Animasi untuk memudarkan overlay */
+      @keyframes fadeOut {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      /* Animasi Glitch saat Transisi Awal */
+      @keyframes initial-glitch {
+        0% {
+          transform: skew(0deg);
+        }
+        10% {
+          transform: skew(10deg);
+        }
+        20% {
+          transform: skew(-10deg);
+        }
+        30% {
+          transform: skew(5deg);
+        }
+        40% {
+          transform: skew(-5deg);
+        }
+        50% {
+          transform: skew(2deg);
+        }
+        60% {
+          transform: skew(-2deg);
+        }
+        100% {
+          transform: skew(0deg);
+        }
+      }
+
+      /* === GAYA BARU UNTUK KARTU SKILL === */
+
+      .skills-container {
+        display: flex;
+        overflow-x: hidden; /* Sembunyikan scrollbar bawaan */
+        gap: 3rem; /* Jarak antar kartu lebih besar */
+        padding: 2rem 0;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+        position: relative;
+      }
+
+      /* Tambahkan kelas khusus untuk membalik arah */
+      .skills-container.reverse {
+        flex-direction: row-reverse;
+      }
+
+      /* Gaya untuk kursor geser */
+      .skills-wrapper.is-dragging {
+        cursor: grabbing;
+      }
+
+      .skills-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+      }
+
+      .skills-container .skill-card {
+        cursor: grab;
+      }
+
+      .skills-wrapper.is-dragging .skills-container .skill-card {
+        cursor: grabbing;
+      }
+
+      .skill-card {
+        background-color: #161b22;
+        border: 4px solid #3a475a; /* Border lebih tebal */
+        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.4s ease-in-out, border-color 0.4s ease-in-out;
+        position: relative;
+        flex: 0 0 auto;
+        width: 220px; /* Diperbesar */
+        height: 280px; /* Diperbesar */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 15px; /* Border radius sedikit lebih besar */
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7); /* Shadow default lebih intens */
+        perspective: 1000px; /* Untuk efek 3D pada hover */
+      }
+
+      .skill-card:hover {
+        transform: scale(1.1) translateY(-10px) rotateX(5deg) rotateY(5deg); /* Lebih dramatis saat hover */
+        border-color: #e0d040; /* Warna border saat hover (emas/kuning cerah) */
+        box-shadow: 0 10px 40px rgba(224, 208, 64, 0.9),
+          0 0 30px rgba(255, 0, 255, 0.8); /* Glow yang lebih brutal */
+        z-index: 10;
+      }
+
+      /* Latar Belakang Cahaya Bergerak (Lebih Brutal) */
+      .light-background {
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(
+          from 0deg at 50% 50%,
+          #40e0d0,
+          /* Teal */ #a855f7,
+          /* Purple */ #e0d040,
+          /* Emas/Kuning */ #ff69b4,
+          /* Pink */ #40e0d0 /* Ulangi teal untuk loop */
+        );
+        background-size: 100% 100%;
+        animation: brutalLight 5s linear infinite; /* Animasi lebih cepat */
+        filter: blur(35px); /* Blur lebih intens */
+        z-index: 0;
+        opacity: 0.8;
+      }
+
+      @keyframes brutalLight {
+        0% {
+          transform: rotate(0deg) scale(1.2);
+          opacity: 0.8;
+        }
+        50% {
+          transform: rotate(180deg) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: rotate(360deg) scale(1.2);
+          opacity: 0.8;
+        }
+      }
+
+      /* Area gambar di tengah kartu */
+      .card-image-wrapper {
+        position: relative;
+        width: 120px; /* Membuat wrapper menjadi persegi agar gambar bulat sempurna */
+        height: 120px; /* Membuat wrapper menjadi persegi agar gambar bulat sempurna */
+        background-color: #0d1117;
+        border: 3px solid #5a6d80; /* Border gambar lebih tebal */
+        border-radius: 50%; /* Membuat wrapper juga bulat */
+        margin-top: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden; /* Penting untuk memotong gambar */
+        transform-style: preserve-3d;
+        perspective: 1000px;
+        box-shadow: inset 0 0 10px rgba(64, 224, 208, 0.5),
+          0 0 15px rgba(168, 85, 247, 0.3); /* Shadow pada wrapper */
+      }
+
+      /* Gambar di dalam wrapper */
+      .card-image {
+        width: 100%; /* Gambar mengisi seluruh wrapper */
+        height: 100%; /* Gambar mengisi seluruh wrapper */
+        object-fit: cover; /* Memastikan gambar pas di dalam wadah tanpa terdistorsi dan mengisi penuh */
+        border-radius: 50%; /* Membuat gambar itu sendiri bulat */
+        transform: translateZ(30px) rotateY(15deg) rotateX(5deg); /* Efek 3D lebih menonjol */
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7),
+          inset 0 0 10px rgba(255, 255, 255, 0.2); /* Shadow gambar lebih kuat */
+        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .skill-card:hover .card-image {
+        transform: translateZ(45px) rotateY(0deg) rotateX(0deg); /* Animasi 3D lebih dramatis saat hover */
+      }
+
+      /* Teks Nama Skill (Lebih Menonjol) */
+      .skill-title {
+        font-size: 1.5rem; /* Ukuran font lebih besar */
+        color: #e2e8f0;
+        text-shadow: 0 0 12px #e0d040, 0 0 25px rgba(224, 208, 64, 0.8),
+          0 0 40px rgba(255, 0, 255, 0.6); /* Efek neon lebih brutal */
+        font-weight: 800; /* Lebih tebal */
+        position: relative;
+        z-index: 2;
+        margin-bottom: 20px;
+        letter-spacing: 1px; /* Jarak antar huruf */
+        text-transform: uppercase; /* Huruf kapital semua */
+      }
+
+      .skill-card:hover .skill-title {
+        color: #ff69b4; /* Warna teks saat hover (pink cerah) */
+        text-shadow: 0 0 15px #ff69b4, 0 0 30px rgba(255, 105, 180, 1),
+          0 0 50px rgba(64, 224, 208, 0.8); /* Glow yang lebih intens */
+      }
+    </style>
+  </head>
+  <body>
+    <div id="glitch-overlay">
+      <div id="glitch-text-overlay">LOADING...</div>
+    </div>
+
+    <canvas id="main-canvas"></canvas>
+
+    <header
+      class="fixed top-0 left-0 w-full z-50 bg-[#0d1117]/80 backdrop-blur-md py-4"
+    >
+      <div class="container mx-auto px-4 flex justify-between items-center">
+        <a href="index.html" class="text-2xl font-bold glitch-text"
+          >MINI-PORTFOLIO</a
+        >
+        <nav class="space-x-8 hidden md:flex">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="experience.html">Experience</a>
+          <a href="skills.html">Skills</a>
+          <a href="projects.html">Projects</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button
+          id="mobile-menu-button"
+          class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+        >
+          <svg
+            class="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16m-7 6h7"
+            ></path>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden mt-4">
+        <a
+          href="index.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Home</a
+        >
+        <a
+          href="about.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >About</a
+        >
+        <a
+          href="experience.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Experience</a
+        >
+        <a
+          href="skills.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Skills</a
+        >
+        <a
+          href="projects.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Projects</a
+        >
+        <a
+          href="achievements.html"
+          class="block py-2 px-4 hover:bg-gray-700 rounded-md"
+          >Contact</a
+        >
+      </div>
+    </header>
+
+    <main class="relative z-10 px-4 pt-24 pb-12">
+      <section
+        id="skills"
+        class="min-h-screen flex items-center justify-center py-16 flex-col"
+      >
+        <div class="container mx-auto max-w-7xl">
+          <div class="text-center mb-12 md:mb-16">
+            <h1 class="text-5xl md:text-7xl font-bold glitch-text">
+              Technical Skills
+            </h1>
+          </div>
+          <div id="skills-wrapper" class="relative">
+            <div id="skills-row-top" class="skills-container">
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/html.webp"
+                    alt="HTML5 Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">HTML5</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/csss.webp"
+                    alt="CSS3 Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">CSS3</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/js.png"
+                    alt="JavaScript Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">JavaScript</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/python.png"
+                    alt="Python Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Python</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/phppp.png"
+                    alt="PHP Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">PHP</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/sql.webp"
+                    alt="SQL Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">MySQL</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/reactt.svg"
+                    alt="React.js Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">React.js</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/tailwind.png"
+                    alt="Tailwind CSS Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Tailwind CSS</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/nextjs.png"
+                    alt="Next.js Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Next.js</p>
+              </div>
+            </div>
+
+            <div id="skills-row-middle" class="skills-container mt-10">
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/canva.jpeg"
+                    alt="Express.js Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Canva</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/laravel.jpeg"
+                    alt="Laravel Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Laravel</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/django.jpeg"
+                    alt="Flask Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">django</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/figma.png"
+                    alt="MongoDB Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Figma</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/codeigneter.jpg"
+                    alt="MySQL Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Codeigneter 3</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/github.png"
+                    alt="Git Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Git Hub</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/pytorch.png"
+                    alt="Docker Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Pytorch</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/opencv.png"
+                    alt="AWS Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">OpenCV</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/figma.png"
+                    alt="Figma Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Figma</p>
+              </div>
+            </div>
+
+            <div id="skills-row-bottom" class="skills-container mt-10">
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/excel.png"
+                    alt="Express.js Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Excel</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/coreldraw.png"
+                    alt="Laravel Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">coreldraw</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/cisco.png"
+                    alt="Flask Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Cisco</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/autocad.webp"
+                    alt="MongoDB Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">AutoCad</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/xampp.png"
+                    alt="MySQL Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">XAMPP</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/vscode.jpeg"
+                    alt="Git Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">VS Code</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/vercel.png"
+                    alt="Git Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Vercel</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/androidstudio.png"
+                    alt="Git Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">A. Studio</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/powerpoint.jpeg"
+                    alt="Docker Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Power Point</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/word.jpeg"
+                    alt="AWS Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">Word</p>
+              </div>
+
+              <div class="skill-card">
+                <div class="light-background"></div>
+                <div class="card-image-wrapper">
+                  <img
+                    src="assets/icons/capcut.svg"
+                    alt="Figma Logo"
+                    class="card-image"
+                  />
+                </div>
+                <p class="skill-title">CapCut</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-gray-400 text-center p-4 mt-8">
+      <div class="container mx-auto">
+        <p class="glitch-text" id="footer-copyright">
+          &copy; 2025 Ramdan Suwandi. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Animasi Transisi Glitch saat Halaman Dimuat
+      document.addEventListener("DOMContentLoaded", () => {
+        const overlay = document.getElementById("glitch-overlay");
+        const mainContent = document.querySelector(
+          "body > *:not(#glitch-overlay)"
+        );
+
+        if (mainContent) {
+          mainContent.style.visibility = "hidden";
+        }
+
+        setTimeout(() => {
+          if (overlay) {
+            overlay.style.opacity = "0";
+            if (mainContent) {
+              mainContent.style.visibility = "visible";
+            }
+            setTimeout(() => {
+              overlay.remove();
+            }, 500);
+          }
+        }, 1000);
+
+        // Navigasi Mobile
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        if (mobileMenuButton && mobileMenu) {
+          mobileMenuButton.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+          });
+        }
+
+        const navLinks = mobileMenu.querySelectorAll("a");
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (!mobileMenu.classList.contains("hidden")) {
+              mobileMenu.classList.add("hidden");
+            }
+          });
+        });
+
+        // Animasi Glitch saat Scrolling
+        const elementsToGlitch = document.querySelectorAll(".glitch-text");
+        let scrollTimeout;
+
+        window.addEventListener("scroll", () => {
+          elementsToGlitch.forEach((el) => {
+            el.classList.add("glitch-on-scroll");
+          });
+
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(() => {
+            elementsToGlitch.forEach((el) => {
+              el.classList.remove("glitch-on-scroll");
+            });
+          }, 300);
+        });
+      });
+
+      // Animasi Latar Belakang - Jaringan Informatik & Geometris Simpel
+      const canvas = document.getElementById("main-canvas");
+      const ctx = canvas.getContext("2d");
+      let canvasWidth, canvasHeight;
+
+      const nodes = [];
+      const nodeCount = 70;
+      const connectionDistance = 300;
+
+      class Node {
+        constructor() {
+          this.x = Math.random() * canvasWidth;
+          this.y = Math.random() * canvasHeight;
+          this.dx = (Math.random() - 0.5) * 0.5;
+          this.dy = (Math.random() - 0.5) * 0.5;
+          this.radius = 2;
+        }
+
+        update() {
+          this.x += this.dx;
+          this.y += this.dy;
+
+          if (this.x < 0 || this.x > canvasWidth) this.dx *= -1;
+          if (this.y < 0 || this.y > canvasHeight) this.dy *= -1;
+        }
+
+        draw() {
+          ctx.fillStyle = "rgba(64, 224, 208, 0.8)";
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function initCanvas() {
+        canvasWidth = canvas.width = window.innerWidth;
+        canvasHeight = canvas.height = document.documentElement.scrollHeight;
+
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        nodes.length = 0;
+        for (let i = 0; i < nodeCount; i++) {
+          nodes.push(new Node());
+        }
+      }
+
+      function drawGeometricShapes() {
+        ctx.beginPath();
+        ctx.moveTo(canvasWidth * 0.2, canvasHeight * 0.8);
+        ctx.lineTo(canvasWidth * 0.8, canvasHeight * 0.8);
+        ctx.lineTo(canvasWidth * 0.5, canvasHeight * 0.2);
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(168, 85, 247, 0.07)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.rect(
+          canvasWidth * 0.1,
+          canvasHeight * 0.1,
+          canvasWidth * 0.3,
+          canvasHeight * 0.2
+        );
+        ctx.setTransform(1, 0.1, 0, 1, 0, 0);
+        ctx.strokeStyle = "rgba(64, 224, 208, 0.07)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+      }
+
+      function animate() {
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        drawGeometricShapes();
+
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const node1 = nodes[i];
+            const node2 = nodes[j];
+            const distance = Math.sqrt(
+              Math.pow(node1.x - node2.x, 2) + Math.pow(node1.y - node2.y, 2)
+            );
+
+            if (distance < connectionDistance) {
+              ctx.strokeStyle = `rgba(168, 85, 247, ${
+                0.6 - distance / connectionDistance / 1.5
+              })`;
+              ctx.lineWidth = 2;
+
+              ctx.beginPath();
+              ctx.moveTo(node1.x, node1.y);
+              ctx.lineTo(node2.x, node2.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        nodes.forEach((node) => {
+          node.update();
+          node.draw();
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", initCanvas);
+      initCanvas();
+      animate();
+
+      // === LOGIKA PERBAIKAN UNTUK AUTO-SCROLL SEARAH ===
+      const skillsRowTop = document.getElementById("skills-row-top");
+      const skillsRowMiddle = document.getElementById("skills-row-middle");
+      const skillsRowBottom = document.getElementById("skills-row-bottom");
+
+      let animationFrameId;
+      const autoScrollSpeed = 0.5;
+
+      function startAutoScroll() {
+        function loop() {
+          // Ketiga baris bergerak ke kanan
+          skillsRowTop.scrollLeft += autoScrollSpeed;
+          skillsRowMiddle.scrollLeft += autoScrollSpeed;
+          skillsRowBottom.scrollLeft += autoScrollSpeed;
+
+          // Looping setiap baris
+          if (
+            skillsRowTop.scrollLeft >=
+            skillsRowTop.scrollWidth - skillsRowTop.clientWidth
+          ) {
+            skillsRowTop.scrollLeft = 0;
+          }
+          if (
+            skillsRowMiddle.scrollLeft >=
+            skillsRowMiddle.scrollWidth - skillsRowMiddle.clientWidth
+          ) {
+            skillsRowMiddle.scrollLeft = 0;
+          }
+          if (
+            skillsRowBottom.scrollLeft >=
+            skillsRowBottom.scrollWidth - skillsRowBottom.clientWidth
+          ) {
+            skillsRowBottom.scrollLeft = 0;
+          }
+
+          animationFrameId = requestAnimationFrame(loop);
+        }
+        animationFrameId = requestAnimationFrame(loop);
+      }
+
+      startAutoScroll();
+    </script>
+  </body>
+</html>
