@@ -85,36 +85,87 @@
         box-shadow: 0 0 20px #40e0d0;
       }
 
+      /* BARU: Pembungkus untuk Efek Kedap-kedip Border */
+      .profile-wrapper {
+        position: relative;
+        display: inline-block; /* Agar wrapper menyesuaikan ukuran konten */
+        padding: 5px; /* Memberi ruang untuk efek border */
+        border-radius: 1.5rem;
+        overflow: hidden; /* Penting untuk pseudo-element */
+        background-color: #0b1016; /* Warna latar belakang untuk menutupi bagian dalam border */
+        transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: rare-card-border 4s infinite alternate ease-in-out; /* Animasi kedap-kedip utama */
+        box-shadow: 0 0 15px rgba(42, 138, 129, 0.8),
+          /* Shadow awal */ 0 0 30px rgba(106, 27, 154, 0.6);
+      }
+
+      .profile-wrapper:hover {
+        transform: scale(1.03);
+        /* Box-shadow pada hover akan dihandle oleh animasi, tetapi ini sebagai fallback */
+        box-shadow: 0 0 25px rgba(42, 138, 129, 1),
+          0 0 45px rgba(106, 27, 154, 0.8);
+      }
+
       /* Gaya bingkai gambar profil */
       .profile-frame {
         position: relative;
-        width: 30rem;
-        height: 30rem;
-        overflow: hidden;
-        border: 2px solid #40e0d0;
-        box-shadow: 0 0 20px #40e0d0, 0 0 30px #a855f7;
-        background-color: transparent;
+        width: 25rem; /* Lebar yang sudah disesuaikan */
+        height: 35rem; /* Tinggi yang sudah disesuaikan */
         display: flex;
         justify-content: center;
         align-items: center;
-        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-      }
-
-      .profile-frame:hover {
-        transform: scale(1.08) rotateY(5deg);
-        box-shadow: 0 0 30px #40e0d0, 0 0 50px #a855f7;
-        border-color: #a855f7;
+        overflow: hidden;
+        border-radius: 1.2rem; /* Sedikit lebih kecil dari wrapper */
+        background-color: #0b1016; /* Pastikan latar belakang gambar sesuai */
       }
 
       .profile-frame img {
-        object-fit: cover;
+        object-fit: contain; /* Gambar tidak akan terpotong */
         width: 100%;
         height: 100%;
+        border-radius: 1rem; /* Sedikit lebih kecil dari frame */
         transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
       }
 
       .profile-frame:hover img {
-        transform: scale(1.05);
+        transform: scale(1); /* Tetap pada ukuran asli saat hover */
+      }
+
+      /* BARU: Animasi Border Kedap-kedip Brutal (Rare Card Effect) */
+      @keyframes rare-card-border {
+        0% {
+          border: 3px solid #40e0d0; /* Cyan */
+          box-shadow: 0 0 20px #40e0d0, 0 0 40px rgba(64, 224, 208, 0.7);
+        }
+        15% {
+          border: 3px solid #a855f7; /* Ungu */
+          box-shadow: 0 0 25px #a855f7, 0 0 50px rgba(168, 85, 247, 0.8);
+          filter: hue-rotate(0deg);
+        }
+        30% {
+          border: 3px solid #ff00ff; /* Magenta */
+          box-shadow: 0 0 30px #ff00ff, 0 0 60px rgba(255, 0, 255, 0.9);
+          filter: hue-rotate(15deg);
+        }
+        45% {
+          border: 3px solid #00ffff; /* Aqua */
+          box-shadow: 0 0 20px #00ffff, 0 0 40px rgba(0, 255, 255, 0.7);
+          filter: hue-rotate(0deg);
+        }
+        60% {
+          border: 3px solid #ff00ff; /* Magenta */
+          box-shadow: 0 0 30px #ff00ff, 0 0 60px rgba(255, 0, 255, 0.9);
+          filter: hue-rotate(-10deg);
+        }
+        75% {
+          border: 3px solid #a855f7; /* Ungu */
+          box-shadow: 0 0 25px #a855f7, 0 0 50px rgba(168, 85, 247, 0.8);
+          filter: hue-rotate(0deg);
+        }
+        100% {
+          border: 3px solid #40e0d0; /* Cyan */
+          box-shadow: 0 0 20px #40e0d0, 0 0 40px rgba(64, 224, 208, 0.7);
+        }
       }
 
       /* Penyesuaian untuk teks Hi!, I'M RAMDAN SUWANDI; agar lebih besar */
@@ -407,6 +458,7 @@
           <a href="about.html">About</a>
           <a href="experience.html">Experience</a>
           <a href="skills.html">Skills</a>
+          <a href="projects.html">Projects</a>
           <a href="achievements.html">Achievements</a>
           <a href="contact.html">Contact</a>
         </nav>
@@ -492,12 +544,14 @@
             </div>
           </div>
           <div class="image-content flex justify-center md:justify-end">
-            <div class="profile-frame">
-              <img
-                src="assets/images/rr.png"
-                alt="Ramdan Suwandi"
-                class="w-full h-full object-cover"
-              />
+            <div class="profile-wrapper">
+              <div class="profile-frame">
+                <img
+                  src="assets/images/rrr.png"
+                  alt="Ramdan Suwandi"
+                  class="w-full h-full"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -573,7 +627,7 @@
               </div>
               <div>
                 <h3 class="text-3xl font-bold text-white mb-1">
-                  UNIVERSITAS KRISNADWIPAYANA
+                  UNIVERSITAS KRISNADWIPAYANA (UNKRIS)
                 </h3>
                 <p class="text-gray-400 text-sm">
                   Jalan Raya Jatiwaringin, Jaticempaka, Kec. Pd. Gede, Kota Bks,
@@ -608,33 +662,35 @@
                 REKOR.ID (Rekan Kolaborasi Indonesia)
               </h3>
               <p class="text-gray-400">
-                Pondok Gede, Bekasi - Indonesia | Jul 2023 - NOW
+                Pondok Gede, Bekasi - Indonesia | Jul 2025 - NOW
               </p>
               <p class="text-lg font-semibold text-cyan-400">
                 Co-Founder & IT Specialist
               </p>
               <p class="mb-2">
-                Sebagai Co-Founder dan IT Specialist di REKOR.ID, saya memimpin
-                inisiatif teknologi, memastikan platform digital, sistem data,
-                dan alat kolaboratif dikelola secara efektif untuk mendukung
-                kegiatan organisasi. REKOR.ID dimulai sebagai gerakan sosial
-                akar rumput dan telah berkembang menjadi platform yang diakui
-                untuk pendidikan, keterlibatan sipil, dan kesadaran nasional.
-                Saya berkontribusi dengan membangun dan memelihara solusi IT
-                yang memungkinkan transparansi, penanganan data yang aman, dan
-                komunikasi yang andal. Pengalaman ini tidak hanya mempertajam
-                keahlian teknis saya tetapi juga memperkenalkan saya pada
-                persimpangan teknologi, politik, dan hukum
+                As a Co-Founder and IT Specialist at REKOR.ID, I lead technology
+                initiatives, ensuring our digital platforms, data systems, and
+                collaborative tools are managed effectively to support the
+                organization's activities. REKOR.ID started as a grassroots
+                social movement and has since grown into a recognized platform
+                for education, civic engagement, and national awareness. My
+                contribution involves building and maintaining IT solutions that
+                enable transparency, secure data handling, and reliable
+                communication. This experience has not only sharpened my
+                technical expertise but also introduced me to the intersection
+                of technology, politics, and law.
               </p>
               <p>
-                Memimpin operasi IT, termasuk membangun dan memelihara
-                infrastruktur digital, sistem data yang aman, dan platform
-                kolaboratif. Mengembangkan dan meluncurkan SUARA-KITA
-                (suara-kita-6q1e.vercel.app), platform web lengkap bagi warga
-                untuk menyuarakan aspirasi. Mengintegrasikan solusi IT ke dalam
-                kampanye advokasi, forum publik, dan proyek jurnalistik.
-                Memperkuat kredibilitas organisasi dengan menggabungkan keahlian
-                teknis dengan kesadaran akan isu-isu politik, hukum, dan sosial.
+                I led IT operations, including building and maintaining digital
+                infrastructure, secure data systems, and collaborative
+                platforms. I also developed and launched SUARA-KITA
+                (suara-kita-6q1e.vercel.app) ' Check Project Pages for Details
+                ', a comprehensive web platform for citizens to voice their
+                aspirations. I integrated IT solutions into advocacy campaigns,
+                public forums, and journalistic projects. Furthermore, I
+                strengthened the organization's credibility by combining
+                technical expertise with an awareness of political, legal, and
+                social issues.
               </p>
             </div>
           </div>
